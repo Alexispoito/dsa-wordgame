@@ -1,0 +1,172 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(135deg, #6EE7B7, #3B82F6);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Fade animation */
+.fade-in {
+    animation: fadeIn 0.65s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Main card */
+.container {
+    position: relative;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    padding: 40px 35px;
+    border-radius: 18px;
+    width: 100%;
+    max-width: 600px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.3);
+    text-align: center;
+}
+
+/* Home button */
+.btn-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    font-size: 2rem;
+    background: transparent;
+    border: none;
+    color: #EF4444;
+    cursor: pointer;
+    transition: .3s;
+}
+.btn-close:hover {
+    color: #b91c1c;
+}
+
+/* Game Over title */
+.game-over-title {
+    font-size: 2.2rem; /* desktop size */
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+/* Score and player info box */
+.score-box {
+    background: rgba(255,255,255,0.9);
+    border-radius: 14px;
+    padding: 20px;
+    margin: 20px 0;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+.score-box p {
+    margin: 8px 0;
+    font-size: 1.1rem;
+}
+
+/* Main word display */
+.main-word {
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+/* Word list card */
+.card {
+    background: rgba(255,255,255,0.9);
+    border-radius: 14px;
+    padding: 20px;
+    margin: 20px 0;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    text-align: left;
+}
+.card h3 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+ul {
+    list-style: none;
+    max-height: 150px;
+    overflow-y: auto;
+    padding-left: 0;
+}
+ul li {
+    padding: 5px 0;
+    border-bottom: 1px dashed #e5e7eb;
+}
+ul li:last-child {
+    border-bottom: none;
+}
+.empty {
+    color: #9CA3AF;
+}
+
+/* Leaderboard */
+.leader-title {
+    margin-top: 20px;
+    font-size: 1.5rem;
+    text-align: center;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: center;
+}
+th {
+    background: #3B82F6;
+    color: white;
+    border-radius: 6px 6px 0 0;
+}
+tr:hover {
+    background-color: #f3f4f6;
+}
+
+/* Play Again Button */
+.btn-playagain {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 25px;
+    background: #10B981;
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 10px;
+    transition: .3s;
+}
+.btn-playagain:hover {
+    background: #059669;
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+    .game-over-title {
+        font-size: 1.5rem; /* smaller on mobile */
+    }
+    .score-box p,
+    .main-word {
+        font-size: 1rem;
+    }
+    th, td {
+        font-size: 0.85rem;
+        padding: 8px;
+    }
+    .btn-playagain {
+        width: 100%;
+        padding: 12px;
+    }
+    .container {
+        padding: 25px 20px;
+    }
+}

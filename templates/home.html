@@ -1,0 +1,53 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word Game – Home</title>
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+</head>
+<body>
+    <div class="container fade-in">
+        <h1>Word Game</h1>
+
+        <form method="POST">
+            {% csrf_token %}
+            <label for="player_name">Your Name:</label>
+            <input type="text" id="player_name" name="player_name" placeholder="Enter your name" required>
+            <button type="submit" class="btn-start">Start Game</button>
+        </form>
+
+        <button id="openLeaderboard" class="btn-leaderboard">View Leaderboard</button>
+    </div>
+
+    <!-- Leaderboard Modal -->
+    <div id="leaderboardModal" class="modal">
+        <div class="modal-content pop-in">
+            <span class="close-btn">&times;</span>
+            <h2>Leaderboard</h2>
+
+            <table>
+                <tr>
+                    <th>Rank</th>
+                    <th>Player</th>
+                    <th>Score</th>
+                    <th>Date</th>
+                </tr>
+                {% for entry in top_scores %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ entry.player_name }}</td>
+                    <td>{{ entry.score }}</td>
+                    <td>{{ entry.created_at|date:"M d, Y H:i" }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="4">No scores yet.</td></tr>
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+
+    <script src="{% static 'js/home.js' %}"></script>
+</body>
+</html>

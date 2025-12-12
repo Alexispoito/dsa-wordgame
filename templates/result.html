@@ -1,0 +1,66 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Over – Word Game</title>
+    <link rel="stylesheet" href="{% static 'css/result.css' %}">
+</head>
+<body>
+
+    <div class="container fade-in">
+
+        <!-- Home Button -->
+        <button onclick="location.href='{% url 'home' %}'" class="btn-close">&times;</button>
+
+        <h1 class="game-over-title">🎉 Game Over!</h1>
+
+        <div class="score-box card">
+            <p><strong>Player:</strong> {{ player_name }}</p>
+            <p><strong>Final Score:</strong> {{ score }}</p>
+            <p><strong>Your Ranking:</strong> #{{ rank }}</p>
+        </div>
+
+        <p class="main-word">Main word was: <strong>{{ base_word }}</strong></p>
+
+        <div class="card">
+            <h3>Your Words</h3>
+            <ul>
+                {% for w in used_words %}
+                    <li>{{ w }}</li>
+                {% empty %}
+                    <li class="empty">No words found...</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <h2 class="leader-title">🏆 Top 10 Rankings</h2>
+        <div class="card">
+            <table>
+                <tr>
+                    <th>Rank</th>
+                    <th>Player</th>
+                    <th>Score</th>
+                </tr>
+
+                {% for entry in top_scores %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ entry.player_name }}</td>
+                    <td>{{ entry.score }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="3">No scores yet.</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+
+        <a href="{% url 'home' %}" class="btn-playagain">Play Again</a>
+
+    </div>
+
+</body>
+</html>

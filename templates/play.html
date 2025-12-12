@@ -1,0 +1,67 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Play – Word Game</title>
+    <link rel="stylesheet" href="{% static 'css/play.css' %}">
+</head>
+<body>
+
+    <div id="game-container"
+         data-game-over="{{ game_over|yesno:'true,false' }}"
+         data-result-url="{{ result_url }}"
+         class="container fade-in">
+
+        <!-- Close button -->
+        <button onclick="location.href='{% url 'home' %}'" class="btn-close">&times;</button>
+
+        <!-- ❤️ Lives ABOVE Scrambled Word -->
+        <div class="lives">
+            <span id="life-icons" data-lives="{{ lives }}"></span>
+        </div>
+
+        <h2>Scrambled Word:</h2>
+        <div class="scrambled-box">
+            <span class="scrambled">{{ scrambled }}</span>
+        </div>
+
+        {% if message %}
+            <p class="alert">{{ message }}</p>
+        {% endif %}
+
+        <form action="{% url 'submit_word' %}" method="post" class="guess-section">
+            {% csrf_token %}
+            <input type="text" name="guess" placeholder="Enter your word..." autofocus>
+            <button type="submit" class="btn-submit">Submit</button>
+        </form>
+
+        <div class="score">Score: <strong>{{ score }}</strong></div>
+
+        <div class="words-found card">
+            <h3>Words Found</h3>
+            <ul>
+            {% for w in used_words %}
+                <li>{{ w }}</li>
+            {% empty %}
+                <li class="empty">No words yet...</li>
+            {% endfor %}
+            </ul>
+        </div>
+
+        <button onclick="location.href='{% url 'result' %}'" class="btn-finish">Finish Game</button>
+
+    </div>
+
+    <!-- Popup Modal for last life -->
+    <div id="lifeModal" class="modal">
+        <div class="modal-content">
+            <h2>Life consumed! Game over.</h2>
+            <button id="continue-btn" class="btn">Continue</button>
+        </div>
+    </div>
+
+    <script src="{% static 'js/play.js' %}"></script>
+</body>
+</html>

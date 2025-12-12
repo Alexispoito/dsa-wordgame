@@ -1,0 +1,206 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(135deg, #6EE7B7, #3B82F6);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+}
+
+/* Fade-in animation for main card */
+.fade-in {
+    animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* MAIN CONTAINER */
+.container {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    padding: 35px 30px;
+    border-radius: 18px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+    text-align: center;
+    max-width: 420px;
+    width: 100%;
+}
+
+/* Headings */
+h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 20px;
+}
+
+/* Form labels */
+label {
+    display: block;
+    text-align: left;
+    margin-bottom: 6px;
+    color: #374151;
+    font-weight: 500;
+}
+
+/* Inputs */
+input[type="text"] {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 18px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: 0.2s;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: #3B82F6;
+    box-shadow: 0 0 6px rgba(59,130,246,0.4);
+}
+
+/* Buttons */
+.btn-start {
+    width: 100%;
+    padding: 14px;
+    background: #3B82F6;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-start:hover {
+    background: #2563EB;
+}
+
+.btn-leaderboard {
+    width: 70%;
+    padding: 12px;
+    background: transparent;
+    border: 2px solid #3B82F6;
+    border-radius: 10px;
+    color: #3B82F6;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 10px;
+}
+
+.btn-leaderboard:hover {
+    background: #3B82F6;
+    color: white;
+}
+
+/* Modal Overlay */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6);
+    justify-content: center;
+    align-items: center;
+}
+
+/* Popup animation */
+.pop-in {
+    animation: popIn 0.3s ease;
+}
+
+@keyframes popIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* Modal box */
+.modal-content {
+    background: white;
+    padding: 25px 20px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    text-align: center;
+    position: relative;
+}
+
+.close-btn {
+    position: absolute;
+    right: 12px;
+    top: 10px;
+    font-size: 1.3rem;
+    cursor: pointer;
+    color: #374151;
+}
+
+.close-btn:hover {
+    color: #3B82F6;
+}
+
+/* Leaderboard table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th {
+    background: #3B82F6;
+    color: white;
+    padding: 10px;
+    border-radius: 6px 6px 0 0;
+}
+
+td {
+    padding: 8px;
+}
+
+tr:nth-child(even) {
+    background: #F3F4F6;
+}
+
+tr:hover {
+    background: #E5E7EB;
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.6rem;
+    }
+
+    input[type="text"] {
+        font-size: 0.95rem;
+    }
+
+    .btn-start, .btn-leaderboard {
+        font-size: 0.9rem;
+        padding: 12px;
+    }
+
+    th, td {
+        font-size: 0.75rem;
+        padding: 6px;
+    }
+
+    .modal-content {
+        padding: 20px 15px;
+    }
+}
