@@ -14,7 +14,6 @@ body {
     padding: 20px;
 }
 
-/* Fade animation */
 .fade-in {
     animation: fadeIn 0.65s ease;
 }
@@ -24,7 +23,6 @@ body {
     to { opacity: 1; transform: translateY(0); }
 }
 
-/* Main card */
 .container {
     position: relative;
     background: rgba(255, 255, 255, 0.95);
@@ -37,7 +35,6 @@ body {
     text-align: center;
 }
 
-/* Home button */
 .btn-close {
     position: absolute;
     top: 12px;
@@ -53,14 +50,12 @@ body {
     color: #b91c1c;
 }
 
-/* Game Over title */
 .game-over-title {
-    font-size: 2.2rem; /* desktop size */
+    font-size: 2.2rem;
     margin-bottom: 20px;
     font-weight: 700;
 }
 
-/* Score and player info box */
 .score-box {
     background: rgba(255,255,255,0.9);
     border-radius: 14px;
@@ -73,13 +68,11 @@ body {
     font-size: 1.1rem;
 }
 
-/* Main word display */
 .main-word {
     margin-bottom: 15px;
     font-size: 1.1rem;
 }
 
-/* Word list card */
 .card {
     background: rgba(255,255,255,0.9);
     border-radius: 14px;
@@ -109,7 +102,6 @@ ul li:last-child {
     color: #9CA3AF;
 }
 
-/* Leaderboard */
 .leader-title {
     margin-top: 20px;
     font-size: 1.5rem;
@@ -133,7 +125,6 @@ tr:hover {
     background-color: #f3f4f6;
 }
 
-/* Play Again Button */
 .btn-playagain {
     display: inline-block;
     margin-top: 25px;
@@ -149,10 +140,9 @@ tr:hover {
     background: #059669;
 }
 
-/* Responsive adjustments */
 @media (max-width: 480px) {
     .game-over-title {
-        font-size: 1.5rem; /* smaller on mobile */
+        font-size: 1.5rem;
     }
     .score-box p,
     .main-word {

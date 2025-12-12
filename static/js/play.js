@@ -9,7 +9,6 @@ if (gameOver) {
     modal.style.display = "flex";
 }
 
-// Continue button
 continueBtn.onclick = () => {
     if (gameOver) {
         window.location.href = resultUrl;
@@ -18,16 +17,11 @@ continueBtn.onclick = () => {
     }
 };
 
-// Click outside modal to close (optional)
 window.onclick = (e) => {
     if (e.target == modal) {
         modal.style.display = "none";
     }
 };
-
-// ===============================
-// ❤️ HEART ICON LIVES DISPLAY
-// ===============================
 
 const lifeIcons = document.getElementById("life-icons");
 

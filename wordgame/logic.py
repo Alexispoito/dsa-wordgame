@@ -3,7 +3,7 @@ from pathlib import Path
 from collections import Counter
 
 # --- Load common words ---
-BASE_DIR = Path(__file__).resolve().parent.parent  # project root
+BASE_DIR = Path(__file__).resolve().parent.parent
 WORDLIST_PATH = BASE_DIR / "static" / "txt" / "common_words.txt"
 
 # Load words from the file
@@ -12,10 +12,10 @@ try:
         WORDS = [w.strip().lower() for w in f if len(w.strip()) > 2]
 except FileNotFoundError:
     print(f"common_words.txt not found at {WORDLIST_PATH}!")
-    WORDS = ["planet", "forest", "animal", "python", "circle", "branch"]  # fallback
+    WORDS = ["planet", "forest", "animal", "python", "circle", "branch"]
+
 
 # --- Functions ---
-
 def generate_scrambled_word():
     """
     Pick a random word from common words and scramble it.

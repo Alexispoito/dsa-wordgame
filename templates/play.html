@@ -14,10 +14,8 @@
          data-result-url="{{ result_url }}"
          class="container fade-in">
 
-        <!-- Close button -->
         <button onclick="location.href='{% url 'home' %}'" class="btn-close">&times;</button>
 
-        <!-- ❤️ Lives ABOVE Scrambled Word -->
         <div class="lives">
             <span id="life-icons" data-lives="{{ lives }}"></span>
         </div>
@@ -54,7 +52,6 @@
 
     </div>
 
-    <!-- Popup Modal for last life -->
     <div id="lifeModal" class="modal">
         <div class="modal-content">
             <h2>Life consumed! Game over.</h2>
