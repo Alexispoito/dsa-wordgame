@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-qgw6e7ehsesd5=__&p3l682@dqk=)3yf(-#bl9(plk_8le@8jb
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['dsawordgame.pythonanywhere.com', '127.0.0.1']
 
 
 # Application definition
